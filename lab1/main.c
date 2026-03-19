@@ -9,6 +9,8 @@
 #include "obrada/obrada.h"
 #include "izlaz/izlaz.h"
 
+#include "obrada/test/test.h"
+
 #define MS_SIZE	 10240   //10 KB, povecati ako treba
 
 int main()
@@ -48,6 +50,11 @@ int main()
 		fprintf(stderr, "Greska pri spremanju rezultata!\n");
 		return -1;
 	}
+
+	printf("------ Demonstracija Labosa -------\n");
+
+	// Za demonstraciju labosa
+	isprintajVarijablu();
 	
 	return 0;
 }

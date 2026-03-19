@@ -2,7 +2,7 @@ debug ?= 1
 
 CFLAGS = -MMD -D DEBUG=$(debug)
 
-SUBDIRS = pobroji smisao
+SUBDIRS = smisao test
 
 SRCS = obrada.c
 OBJS = $(SRCS:.c=.o)

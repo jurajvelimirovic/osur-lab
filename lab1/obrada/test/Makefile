@@ -2,7 +2,7 @@ debug ?= 1
 
 CFLAGS = -MMD -D DEBUG=$(debug)
 
-SRCS = pobroji.c
+SRCS = test.c
 OBJS = $(SRCS:.c=.o)
 DEPS = $(SRCS:.c=.d)
 
