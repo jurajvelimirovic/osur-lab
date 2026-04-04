@@ -5,7 +5,7 @@
 #include <arch/multiboot.h>
 
 /* stack, startup function */
-.extern system_stack, k_startup, arch_descriptors_init
+.extern stack_ptr, k_startup, arch_descriptors_init
 
 .section .text
 
@@ -27,7 +27,7 @@ multiboot_header:
 /* THE starting point */
 arch_startup:
 	/* stack pointer initialization */
-	mov	$(system_stack + STACK_SIZE), %esp
+	mov	$stack_ptr, %esp
 
 	/* starting status register - EFLAGS register */
 	pushl	$0

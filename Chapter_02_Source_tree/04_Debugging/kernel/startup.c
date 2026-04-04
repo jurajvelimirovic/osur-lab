@@ -7,15 +7,15 @@
 #include <types/io.h>
 #include <kernel/errno.h>
 
-/*! kernel stack */
-uint8 system_stack[STACK_SIZE];
-
 char system_info[] = 	OS_NAME ": " NAME_MAJOR ":" NAME_MINOR ", "
 			"Version: " VERSION " (" ARCH ")";
 
 /*!
  * First kernel function (after boot loader loads it to memory)
  */
+
+extern void lab2setup();
+
 void k_startup()
 {
 	extern console_t K_INITIAL_STDOUT, K_STDOUT;
@@ -34,6 +34,8 @@ void k_startup()
 	kprintf("%s\n", system_info);
 
 	stdio_init(); /* initialize standard output devices */
+
+	lab2setup();
 
 	/* start desired program(s) */
 	hello_world();

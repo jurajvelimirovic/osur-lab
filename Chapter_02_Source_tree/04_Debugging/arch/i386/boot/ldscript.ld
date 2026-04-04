@@ -14,7 +14,7 @@ SECTIONS {
 
 		*( .text* )
 	}
-	.data :
+	.data ADDR_DATA :
 	{
 		kernel_data_addr = .;
 
@@ -27,6 +27,17 @@ SECTIONS {
 
 		. = ALIGN (4096);
 	}
+	.p1 P1ADDR (NOLOAD) :
+	{
+		*( .p1 )
+	}
+	.p2 P2ADDR (NOLOAD) :
+	{
+		*( .p2 )
+	}
+
+	stack_start = STACK_TOP - STACK_SIZE;
+	stack_ptr = STACK_TOP;
 
 	/*
 	 * what with other sections generated with gcc (various versions)?
