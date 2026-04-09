@@ -16,7 +16,7 @@ char system_info[] = 	OS_NAME ": " NAME_MAJOR ":" NAME_MINOR ", "
 
 extern void lab2setup();
 
-void k_startup()
+void __attribute__((section(".kstartup"))) k_startup()
 {
 	extern console_t K_INITIAL_STDOUT, K_STDOUT;
 	extern console_t *k_stdout; /* console for kernel messages */

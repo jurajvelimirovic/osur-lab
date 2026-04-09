@@ -27,6 +27,9 @@ SECTIONS {
 
 		. = ALIGN (4096);
 	}
+	.kstartup ADDR_STARTUP {
+		*( .kstartup )
+	}
 	.p1 P1ADDR (NOLOAD) :
 	{
 		*( .p1 )

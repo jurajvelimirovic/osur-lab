@@ -40,5 +40,7 @@ int debug()
 	ASSERT(TRUE);
 	//ASSERT(FALSE);
 #endif
+	printf("\n\nThe address of the k_startup function is %x\n\n", &k_startup);
+
 	return 0;
 }
