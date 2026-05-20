@@ -6,6 +6,7 @@
 /*! Kernel dynamic memory --------------------------------------------------- */
 #include <lib/ff_simple.h>
 #include <lib/gma.h>
+#include <lib/O1.h>
 
 #if MEM_ALLOCATOR == FIRST_FIT
 
@@ -20,6 +21,13 @@
 #define	K_MEM_INIT(segment, size)	gma_init(segment, size, 32, 0)
 #define	KMALLOC(size)			gma_alloc(k_mpool, size)
 #define	KFREE(addr)			gma_free(k_mpool, addr)
+
+#elif MEM_ALLOCATOR == O1
+
+#define MEM_ALLOC_T void
+#define	K_MEM_INIT(segment, size)	malloc0_init(segment, size)
+#define	KMALLOC(size)			malloc0(size)
+#define	KFREE(addr)			free0(addr)
 
 #else /* memory allocator not selected! */
 

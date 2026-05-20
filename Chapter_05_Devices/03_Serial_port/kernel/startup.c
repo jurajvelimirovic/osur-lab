@@ -57,6 +57,7 @@ void k_startup()
 
 	/* start desired program(s) */
 	hello_world();
+	malloc_test();
 	keyboard();
 	timer();
 
