@@ -62,6 +62,18 @@ typedef uint pthread_condattr_t;
 /*! Semaphore */
 typedef descriptor_t sem_t;
 
+/*! Spin lock */
+typedef descriptor_t pthread_spinlock_t;
+
+/*! Spin lock creation parameters */
+typedef uint pthread_spinlockattr_t;
+
+/*! Read/Write lock */
+typedef descriptor_t pthread_rwlock_t;
+
+/*! Read/Write lock creation parameters */
+typedef uint pthread_rwlockattr_t;
+
 /*! Message queue */
 typedef descriptor_t mqd_t;
 

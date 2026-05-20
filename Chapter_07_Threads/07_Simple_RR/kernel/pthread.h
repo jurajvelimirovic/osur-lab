@@ -70,6 +70,27 @@ typedef struct _ksem_t_
 ksem_t;
 
 
+/*! Spin locks ------------------------------------------------------------ */
+
+typedef struct _kpthread_spinlock_t_
+{
+	id_t	    id;
+	kthread_t  *owner;	/* NULL if unlocked */
+}
+kpthread_spinlock_t;
+
+
+/*! Read/Write locks ------------------------------------------------------ */
+
+typedef struct _kpthread_rwlock_t_
+{
+	id_t	    id;
+	int	    reader_count;	/* number of current readers */
+	kthread_t  *writer;		/* NULL if no writer */
+}
+kpthread_rwlock_t;
+
+
 /*! Messages ---------------------------------------------------------------- */
 
 /*! message */
