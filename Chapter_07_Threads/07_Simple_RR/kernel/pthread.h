@@ -87,6 +87,11 @@ typedef struct _kpthread_rwlock_t_
 	id_t	    id;
 	int	    reader_count;	/* number of current readers */
 	kthread_t  *writer;		/* NULL if no writer */
+	int	    max_read;		/* max concurrent readers, 0 = unlimited */
+	uint	    flags;
+	uint	    ref_cnt;
+	kthread_q   read_queue;
+	kthread_q   write_queue;
 }
 kpthread_rwlock_t;
 

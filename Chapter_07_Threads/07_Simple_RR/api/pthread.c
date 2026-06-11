@@ -238,10 +238,11 @@ int pthread_spin_unlock(pthread_spinlock_t *lock)
 }
 
 /*! Read/Write lock */
-int pthread_rwlock_init(pthread_rwlock_t *rwlock, pthread_rwlockattr_t *attr)
+int pthread_rwlock_init(pthread_rwlock_t *rwlock, pthread_rwlockattr_t *attr,
+			int max_read)
 {
 	ASSERT_ERRNO_AND_RETURN(rwlock, EINVAL);
-	return sys__pthread_rwlock_init(rwlock, attr);
+	return sys__pthread_rwlock_init(rwlock, attr, max_read);
 }
 int pthread_rwlock_destroy(pthread_rwlock_t *rwlock)
 {

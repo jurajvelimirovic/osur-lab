@@ -264,7 +264,7 @@ int sys__pthread_spin_unlock(pthread_spinlock_t *lock)
  * \return 0 if successful, -1 otherwise
  */
 int sys__pthread_rwlock_init(pthread_rwlock_t *rwlock,
-			      pthread_rwlockattr_t *attr)
+			      pthread_rwlockattr_t *attr, int max_read)
 {
 	kpthread_rwlock_t *krwlock;
 	kobject_t *kobj;
@@ -280,6 +280,7 @@ int sys__pthread_rwlock_init(pthread_rwlock_t *rwlock,
 	krwlock->id = k_new_id();
 	krwlock->reader_count = 0;
 	krwlock->writer = NULL;
+	krwlock->max_read = max_read;
 	krwlock->flags = 0;
 	krwlock->ref_cnt = 1;
 	kthreadq_init(&krwlock->read_queue);
@@ -360,8 +361,9 @@ int sys__pthread_rwlock_rdlock(pthread_rwlock_t *rwlock)
 	kthread_set_errno(kthread, EXIT_SUCCESS);
 	kthread_set_syscall_retval(kthread, EXIT_SUCCESS);
 
-	/* Check if writer exists or waiting */
-	if (krwlock->writer || kthreadq_get(&krwlock->write_queue))
+	/* Check if writer exists, waiting, or reader limit reached */
+	if (krwlock->writer || kthreadq_get(&krwlock->write_queue) ||
+	    (krwlock->max_read > 0 && krwlock->reader_count >= krwlock->max_read))
 	{
 		/* Writers have priority - wait for writers to finish */
 		kthread_enqueue(kthread, &krwlock->read_queue, 1, NULL, NULL);
@@ -470,14 +472,24 @@ int sys__pthread_rwlock_unlock(pthread_rwlock_t *rwlock)
 		/* Current thread is a reader */
 		krwlock->reader_count--;
 
-		/* If no more readers, wake up waiting writer */
-		if (krwlock->reader_count == 0)
+		if (krwlock->reader_count == 0 && kthreadq_get(&krwlock->write_queue))
 		{
+			/* No more readers and a writer is waiting — wake it */
 			writer = kthreadq_get(&krwlock->write_queue);
+			krwlock->writer = writer;
+			kthreadq_release(&krwlock->write_queue);
+			kthreads_schedule();
+		}
+		else if (!kthreadq_get(&krwlock->write_queue) &&
+		         (krwlock->max_read == 0 ||
+		          krwlock->reader_count < krwlock->max_read))
+		{
+			/* Slot opened up and no writers waiting — wake one reader */
+			writer = kthreadq_get(&krwlock->read_queue);
 			if (writer)
 			{
-				krwlock->writer = writer;
-				kthreadq_release(&krwlock->write_queue);
+				krwlock->reader_count++;
+				kthreadq_release(&krwlock->read_queue);
 				kthreads_schedule();
 			}
 		}

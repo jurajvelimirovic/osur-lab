@@ -39,7 +39,7 @@ int sys__pthread_spin_trylock(pthread_spinlock_t *lock);
 int sys__pthread_spin_unlock(pthread_spinlock_t *lock);
 
 int sys__pthread_rwlock_init(pthread_rwlock_t *rwlock,
-			      pthread_rwlockattr_t *attr);
+			      pthread_rwlockattr_t *attr, int max_read);
 int sys__pthread_rwlock_destroy(pthread_rwlock_t *rwlock);
 int sys__pthread_rwlock_rdlock(pthread_rwlock_t *rwlock);
 int sys__pthread_rwlock_wrlock(pthread_rwlock_t *rwlock);
